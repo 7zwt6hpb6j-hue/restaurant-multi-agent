@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>味享轩 · 餐饮智能运营助手</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">🍜</div>
+        <div>
+          <h1>味享轩</h1>
+          <p>多 Agent 智能运营助手</p>
+        </div>
+      </div>
+
+      <div class="nav-label">功能模块</div>
+      <button class="nav-item active" data-panel="chat">
+        <span class="nav-icon">💬</span>
+        <span>智能对话</span>
+      </button>
+      <button class="nav-item" data-panel="ops">
+        <span class="nav-icon">📊</span>
+        <span>运营看板</span>
+      </button>
+      <button class="nav-item" data-panel="complaint">
+        <span class="nav-icon">📋</span>
+        <span>客诉审核</span>
+      </button>
+      <button class="nav-item" data-panel="rag">
+        <span class="nav-icon">📚</span>
+        <span>知识库检索</span>
+      </button>
+
+      <div class="status-dot" id="status-dot">
+        <span id="status-text">检测服务状态...</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div>
+          <h2 id="page-title">智能对话</h2>
+          <p class="subtitle" id="page-subtitle">SSE 流式 · 多轮记忆 · Agent 轨迹</p>
+        </div>
+        <div class="header-actions">
+          <div class="agent-select-wrap">
+            <label>Agent</label>
+            <select class="agent-select" id="agent-select">
+              <option value="">自动路由</option>
+              <option value="consultation">咨询接待</option>
+              <option value="knowledge">知识库问答</option>
+              <option value="operations">运营分析</option>
+              <option value="complaint">客诉审核</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- 智能对话 -->
+        <section class="panel active" id="panel-chat">
+          <div class="chat-layout">
+            <div class="chat-container">
+              <div class="messages" id="messages">
+                <div class="welcome">
+                  <div class="welcome-icon">🤖</div>
+                  <h3>欢迎使用味享轩智能助手</h3>
+                  <p>面向连锁餐饮的全场景 AI 运营中枢<br>菜品咨询 · 运营分析 · 客诉审核 · 知识库问答</p>
+                  <div class="feature-chips">
+                    <span class="feature-chip">SSE 流式输出</span>
+                    <span class="feature-chip">多轮对话记忆</span>
+                    <span class="feature-chip">Plan-Execute Agent</span>
+                    <span class="feature-chip">RAG 知识库</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-footer">
+                <div class="quick-prompts">
+                  <button data-prompt="招牌红烧肉辣吗？">🍖 菜品咨询</button>
+                  <button data-prompt="营业时间几点？有什么活动？">🕐 营业活动</button>
+                  <button data-prompt="今日营业额多少？">💰 营业额</button>
+                  <button data-prompt="生成今日运营简报">📈 运营简报</button>
+                </div>
+                <div class="chat-input-area">
+                  <input type="text" id="chat-input" placeholder="输入您的问题，例如：会员有什么权益？" autocomplete="off" />
+                  <button class="btn btn-primary" id="send-btn">发送</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="trace-panel" id="trace-panel">
+              <div class="trace-header">
+                <h4>⚡ Agent 执行轨迹</h4>
+                <p>路由 · RAG · 工具调用 · 大模型</p>
+              </div>
+              <div class="trace-steps" id="trace-steps">
+                <p class="trace-empty">发送消息后，这里将实时展示<br>Agent 调度与工具调用全过程</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 运营看板 -->
+        <section class="panel" id="panel-ops">
+          <div class="panel-header">
+            <h3>门店运营数据看板</h3>
+            <p>实时对接 MySQL 业务数据，支持 AI 生成经营简报</p>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <div class="card-icon revenue">💰</div>
+              <h3>今日营业额</h3>
+              <div class="value" id="revenue-value">--</div>
+              <div class="sub-value" id="order-count">--</div>
+            </div>
+            <div class="card">
+              <div class="card-icon hot">🔥</div>
+              <h3>热销菜品 TOP5</h3>
+              <ul class="list" id="hot-list"><li>加载中...</li></ul>
+            </div>
+            <div class="card">
+              <div class="card-icon stock">📦</div>
+              <h3>库存预警</h3>
+              <ul class="list" id="inv-list"><li>加载中...</li></ul>
+            </div>
+          </div>
+          <div class="ops-actions">
+            <button class="btn btn-primary" id="report-btn">📊 生成运营简报（Plan-Execute Agent）</button>
+            <div class="result-box" id="report-result"></div>
+          </div>
+        </section>
+
+        <!-- 客诉审核 -->
+        <section class="panel" id="panel-complaint">
+          <div class="form-panel">
+            <div class="panel-header">
+              <h3>客诉智能审核</h3>
+              <p>AI 自动分级 · 敏感词过滤 · 处理建议生成</p>
+            </div>
+            <div class="form-group">
+              <label>投诉 / 差评内容</label>
+              <textarea id="complaint-text" placeholder="例如：外卖配送超时30分钟，汤洒了，要求退款..."></textarea>
+            </div>
+            <button class="btn btn-primary" id="complaint-btn">提交 AI 审核</button>
+            <div class="result-box" id="complaint-result"></div>
+          </div>
+        </section>
+
+        <!-- 知识库检索 -->
+        <section class="panel" id="panel-rag">
+          <div class="form-panel">
+            <div class="panel-header">
+              <h3>RAG 知识库检索</h3>
+              <p>Milvus 向量检索 + 关键词混合排序</p>
+            </div>
+            <div class="form-group">
+              <label>检索问题</label>
+              <input type="text" id="rag-query" placeholder="例如：会员权益有哪些？红烧肉配方？配送超时怎么处理？" />
+            </div>
+            <button class="btn btn-primary" id="rag-btn">🔍 RAG 检索</button>
+            <div class="rag-results" id="rag-results"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

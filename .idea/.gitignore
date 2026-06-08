@@ -1,0 +1,30 @@
+# 默认忽略的文件
+/shelf/
+/workspace.xml
+# 已忽略包含查询文件的默认文件夹
+/queries/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+# 基于编辑器的 HTTP 客户端请求
+/httpRequests/
+# 环境与密钥（非常重要）
+.env
+.env.*
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE / 测试 / 日志
+.idea/
+.pytest_cache/
+logs/
+*.log
+
+# 本地数据（按需保留）
+data/
+# 不上传的文档
+docs/
